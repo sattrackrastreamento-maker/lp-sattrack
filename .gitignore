@@ -1,0 +1,4 @@
+node_modules/
+sattrack.db
+.DS_Store
+*.log

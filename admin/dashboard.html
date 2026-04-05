@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – Sattrack Admin</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('../Font/Montserrat/Montserrat-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #080E2E;
+      --surface:  #0D1640;
+      --border:   rgba(255,255,255,0.07);
+      --blue:     #1554F6;
+      --green:    #19C96A;
+      --muted:    #8A9BC4;
+      --text:     #ffffff;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    .topbar {
+      background: rgba(8,14,46,0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+    .topbar img { height: 2rem; }
+    .topbar-right { display: flex; align-items: center; gap: 1rem; }
+    .topbar-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .btn-logout {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      color: var(--muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.375rem 0.875rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      transition: border-color 0.18s, color 0.18s;
+    }
+    .btn-logout:hover { border-color: #e55; color: #f88; }
+
+    /* ── LAYOUT ── */
+    .page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    /* ── STAT CARD ── */
+    .stats { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      min-width: 160px;
+      flex: 1;
+    }
+    .stat-label { font-size: 0.75rem; font-weight: 500; color: var(--muted); margin-bottom: 0.375rem; }
+    .stat-value { font-size: 2rem; font-weight: 700; color: var(--text); line-height: 1; }
+    .stat-value span { font-size: 0.875rem; font-weight: 500; color: var(--green); margin-left: 0.5rem; }
+
+    /* ── SEÇÕES ── */
+    .section { margin-bottom: 2.5rem; }
+    .section-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      padding-bottom: 0.625rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── FILTROS ── */
+    .filtros {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+      align-items: flex-end;
+      margin-bottom: 1rem;
+    }
+    .filtro-grupo { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 140px; }
+    .filtro-grupo label { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+    .filtro-grupo input {
+      padding: 0.5625rem 0.75rem;
+      border-radius: 0.4rem;
+      border: 1.5px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8125rem;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .filtro-grupo input:focus { border-color: var(--blue); }
+    .filtro-grupo input::-webkit-calendar-picker-indicator { filter: invert(0.6); }
+
+    .btns-filtro { display: flex; gap: 0.625rem; align-items: flex-end; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5625rem 1.125rem;
+      border-radius: 0.4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.14s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(21,84,246,0.3); }
+    .btn-primary:hover { background: #0E3FD8; }
+    .btn-success { background: #16803A; color: #fff; box-shadow: 0 2px 8px rgba(22,128,58,0.3); }
+    .btn-success:hover { background: #15803d; }
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { border-color: var(--blue); color: var(--text); }
+
+    /* ── TABELA ── */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    thead tr { border-bottom: 1px solid var(--border); }
+    th {
+      padding: 0.875rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr { transition: background 0.12s; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+    .tag-email { color: var(--muted); }
+
+    .empty-msg {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    /* ── LOADING ── */
+    .loading {
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .spinner {
+      display: inline-block;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── CONFIG VÍDEO ── */
+    .video-config {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+    }
+    .video-config p {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .video-input-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .video-input-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.6875rem 1rem;
+      border-radius: 0.5rem;
+      border: 1.5px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .video-input-row input:focus { border-color: var(--blue); }
+    .video-input-row input::placeholder { color: #4A5680; }
+    .msg-video {
+      font-size: 0.8125rem;
+      margin-top: 0.625rem;
+      display: none;
+    }
+    .msg-video.ok    { color: var(--green); display: block; }
+    .msg-video.erro  { color: #FCA5A5;      display: block; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #16803A;
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      .topbar-title { display: none; }
+      .page { padding: 1.5rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── TOPBAR ── -->
+  <header class="topbar">
+    <img src="../images/LOGO_SATTRACK.png" alt="Sattrack" />
+    <div class="topbar-right">
+      <span class="topbar-title">Painel Administrativo</span>
+      <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+  </header>
+
+  <div class="page">
+
+    <!-- ── ESTATÍSTICAS ── -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Total de Leads</div>
+        <div class="stat-value" id="statTotal">–</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hoje</div>
+        <div class="stat-value" id="statHoje">–</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Última semana</div>
+        <div class="stat-value" id="statSemana">–</div>
+      </div>
+    </div>
+
+    <!-- ── LEADS ── -->
+    <div class="section">
+      <div class="section-title">Leads Capturados</div>
+
+      <!-- Filtros -->
+      <div class="filtros">
+        <div class="filtro-grupo">
+          <label>Data início</label>
+          <input type="date" id="fDataInicio" />
+        </div>
+        <div class="filtro-grupo">
+          <label>Data fim</label>
+          <input type="date" id="fDataFim" />
+        </div>
+        <div class="filtro-grupo">
+          <label>Hora início</label>
+          <input type="time" id="fHoraInicio" />
+        </div>
+        <div class="filtro-grupo">
+          <label>Hora fim</label>
+          <input type="time" id="fHoraFim" />
+        </div>
+        <div class="btns-filtro">
+          <button class="btn btn-primary" onclick="buscarLeads()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Filtrar
+          </button>
+          <button class="btn btn-ghost" onclick="limparFiltros()">Limpar</button>
+          <button class="btn btn-success" onclick="exportarExcel()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar Excel
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <div class="table-wrap">
+        <div class="loading" id="tabelaLoading">
+          <span class="spinner"></span> Carregando leads...
+        </div>
+        <table id="tabelaLeads" style="display:none;">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Modelo</th>
+              <th>Ano</th>
+              <th>Data</th>
+              <th>Hora</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaBody"></tbody>
+        </table>
+        <div class="empty-msg" id="tabelaVazio" style="display:none;">
+          Nenhum lead encontrado para os filtros selecionados.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONFIGURAÇÃO DO VÍDEO ── -->
+    <div class="section">
+      <div class="section-title">Configuração do Vídeo (Página de Obrigado)</div>
+      <div class="video-config">
+        <p>
+          Cole abaixo o link do YouTube que será exibido na página de obrigado.<br />
+          Aceita qualquer formato: <code style="color:#8A9BC4">youtu.be/ID</code>, <code style="color:#8A9BC4">youtube.com/watch?v=ID</code> ou embed.
+        </p>
+        <div class="video-input-row">
+          <input
+            type="url"
+            id="inputVideo"
+            placeholder="https://youtu.be/ydvgz3eCYuc"
+          />
+          <button class="btn btn-primary" onclick="salvarVideo()">Salvar</button>
+        </div>
+        <div class="msg-video" id="msgVideo"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ── Verificar autenticação ao carregar ──────────────────────────────────
+    (async function verificarAuth() {
+      try {
+        var r = await fetch('/api/auth/check');
+        var d = await r.json();
+        if (!d.autenticado) window.location.href = '/admin/login';
+      } catch (e) {
+        window.location.href = '/admin/login';
+      }
+    })();
+
+    // ── Utilitários ─────────────────────────────────────────────────────────
+    function mostrarToast(msg, tipo) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.background = tipo === 'erro' ? '#B91C1C' : '#16803A';
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 3000);
+    }
+
+    function formatarData(iso) {
+      var d = new Date(iso);
+      return d.toLocaleDateString('pt-BR');
+    }
+
+    function formatarHora(iso) {
+      var d = new Date(iso);
+      return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // ── Buscar e renderizar leads ────────────────────────────────────────────
+    async function buscarLeads() {
+      var loading = document.getElementById('tabelaLoading');
+      var tabela  = document.getElementById('tabelaLeads');
+      var vazio   = document.getElementById('tabelaVazio');
+      var body    = document.getElementById('tabelaBody');
+
+      loading.style.display = 'block';
+      tabela.style.display  = 'none';
+      vazio.style.display   = 'none';
+
+      var params = new URLSearchParams();
+      var di = document.getElementById('fDataInicio').value;
+      var df = document.getElementById('fDataFim').value;
+      var hi = document.getElementById('fHoraInicio').value;
+      var hf = document.getElementById('fHoraFim').value;
+
+      if (di) params.append('data_inicio', di);
+      if (df) params.append('data_fim',    df);
+      if (hi) params.append('hora_inicio', hi);
+      if (hf) params.append('hora_fim',    hf);
+
+      try {
+        var res   = await fetch('/api/leads?' + params.toString());
+        var leads = await res.json();
+
+        loading.style.display = 'none';
+
+        if (!leads.length) {
+          vazio.style.display = 'block';
+          atualizarStats(leads);
+          return;
+        }
+
+        body.innerHTML = leads.map(function (l, i) {
+          return '<tr>'
+            + '<td style="color:var(--muted)">' + (leads.length - i) + '</td>'
+            + '<td><strong>' + esc(l.nome) + '</strong></td>'
+            + '<td class="tag-email">' + esc(l.email) + '</td>'
+            + '<td>' + esc(l.modelo_veiculo) + '</td>'
+            + '<td>' + esc(l.ano_veiculo) + '</td>'
+            + '<td>' + formatarData(l.data_hora) + '</td>'
+            + '<td>' + formatarHora(l.data_hora) + '</td>'
+            + '</tr>';
+        }).join('');
+
+        tabela.style.display = 'table';
+        atualizarStats(leads);
+
+      } catch (err) {
+        loading.style.display = 'none';
+        mostrarToast('Erro ao carregar leads.', 'erro');
+      }
+    }
+
+    // ── Stats ────────────────────────────────────────────────────────────────
+    function atualizarStats(leads) {
+      var hoje    = new Date().toLocaleDateString('pt-BR');
+      var semana  = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+
+      var qtdHoje   = leads.filter(function (l) { return new Date(l.data_hora).toLocaleDateString('pt-BR') === hoje; }).length;
+      var qtdSemana = leads.filter(function (l) { return new Date(l.data_hora) >= semana; }).length;
+
+      document.getElementById('statTotal').textContent  = leads.length;
+      document.getElementById('statHoje').textContent   = qtdHoje;
+      document.getElementById('statSemana').textContent = qtdSemana;
+    }
+
+    // ── Limpar filtros ───────────────────────────────────────────────────────
+    function limparFiltros() {
+      ['fDataInicio','fDataFim','fHoraInicio','fHoraFim'].forEach(function (id) {
+        document.getElementById(id).value = '';
+      });
+      buscarLeads();
+    }
+
+    // ── Exportar Excel ───────────────────────────────────────────────────────
+    function exportarExcel() {
+      var params = new URLSearchParams();
+      var di = document.getElementById('fDataInicio').value;
+      var df = document.getElementById('fDataFim').value;
+      var hi = document.getElementById('fHoraInicio').value;
+      var hf = document.getElementById('fHoraFim').value;
+
+      if (di) params.append('data_inicio', di);
+      if (df) params.append('data_fim',    df);
+      if (hi) params.append('hora_inicio', hi);
+      if (hf) params.append('hora_fim',    hf);
+
+      window.location.href = '/api/leads/export?' + params.toString();
+    }
+
+    // ── Configuração do vídeo ─────────────────────────────────────────────
+    async function carregarVideo() {
+      try {
+        var res  = await fetch('/api/config/video');
+        var data = await res.json();
+        if (data.url) document.getElementById('inputVideo').value = data.url;
+      } catch (e) { /* ignora */ }
+    }
+
+    async function salvarVideo() {
+      var url = document.getElementById('inputVideo').value.trim();
+      var msg = document.getElementById('msgVideo');
+
+      msg.className = 'msg-video';
+      msg.textContent = '';
+
+      if (!url) {
+        msg.className   = 'msg-video erro';
+        msg.textContent = 'Cole um link válido do YouTube.';
+        return;
+      }
+
+      try {
+        var res  = await fetch('/api/config/video', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ url }),
+        });
+        var data = await res.json();
+
+        if (data.ok) {
+          document.getElementById('inputVideo').value = data.url;
+          msg.className   = 'msg-video ok';
+          msg.textContent = '✓ Vídeo salvo com sucesso!';
+          mostrarToast('Vídeo atualizado!');
+        } else {
+          msg.className   = 'msg-video erro';
+          msg.textContent = data.mensagem || 'Erro ao salvar.';
+        }
+      } catch (err) {
+        msg.className   = 'msg-video erro';
+        msg.textContent = 'Erro de conexão.';
+      }
+    }
+
+    // ── Logout ───────────────────────────────────────────────────────────────
+    async function logout() {
+      await fetch('/logout', { method: 'POST' });
+      window.location.href = '/admin/login';
+    }
+
+    // ── Escapar HTML (prevenção de XSS) ──────────────────────────────────────
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ── Inicialização ────────────────────────────────────────────────────────
+    buscarLeads();
+    carregarVideo();
+  </script>
+
+</body>
+</html>

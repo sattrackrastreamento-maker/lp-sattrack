@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – Sattrack Admin</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('../Font/Montserrat/Montserrat-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #080E2E;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      background: #0D1640;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 1rem;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 1.75rem;
+      height: 2.5rem;
+      width: auto;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 0.375rem;
+    }
+    .sub {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: #8A9BC4;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #8A9BC4;
+      margin-bottom: 0.375rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.8125rem 1rem;
+      border-radius: 0.5rem;
+      border: 1.5px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9375rem;
+      outline: none;
+      margin-bottom: 1rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    input::placeholder { color: #4A5680; }
+    input:focus {
+      border-color: #1554F6;
+      background: rgba(21,84,246,0.08);
+    }
+
+    .erro {
+      background: rgba(220,38,38,0.12);
+      border: 1px solid rgba(220,38,38,0.3);
+      color: #FCA5A5;
+      border-radius: 0.5rem;
+      padding: 0.625rem 0.875rem;
+      font-size: 0.8125rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .erro.visivel { display: block; }
+
+    button {
+      width: 100%;
+      padding: 0.9375rem;
+      border-radius: 0.5rem;
+      background: #1554F6;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(21,84,246,0.4);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    button:hover  { background: #0E3FD8; transform: translateY(-1px); }
+    button:active { background: #0A2EB0; transform: translateY(0); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img class="logo" src="../images/LOGO_SATTRACK.png" alt="Sattrack" />
+    <h1>Painel Administrativo</h1>
+    <p class="sub">Acesso restrito a administradores</p>
+
+    <div class="erro" id="msgErro"></div>
+
+    <form id="formLogin">
+      <label for="usuario">Usuário</label>
+      <input id="usuario" name="usuario" type="text" placeholder="admin" autocomplete="username" required />
+
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" placeholder="••••••" autocomplete="current-password" required />
+
+      <button type="submit" id="btnEntrar">ENTRAR</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('formLogin').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var btn    = document.getElementById('btnEntrar');
+      var msgErr = document.getElementById('msgErro');
+
+      btn.textContent = 'Entrando...';
+      btn.disabled    = true;
+      msgErr.classList.remove('visivel');
+
+      try {
+        var res = await fetch('/login', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({
+            usuario: document.getElementById('usuario').value,
+            senha:   document.getElementById('senha').value,
+          }),
+        });
+
+        var data = await res.json();
+
+        if (data.ok) {
+          window.location.href = '/admin/dashboard';
+        } else {
+          msgErr.textContent = data.mensagem || 'Credenciais inválidas.';
+          msgErr.classList.add('visivel');
+          btn.textContent = 'ENTRAR';
+          btn.disabled    = false;
+        }
+      } catch (err) {
+        msgErr.textContent = 'Erro de conexão. Verifique o servidor.';
+        msgErr.classList.add('visivel');
+        btn.textContent = 'ENTRAR';
+        btn.disabled    = false;
+      }
+    });
+  </script>
+
+</body>
+</html>

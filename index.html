@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sattrack – Rastreamento e Proteção Completa</title>
+  <meta name="description" content="Proteja seu veículo e ganhe 30 dias grátis. Cobertura de até 100% em casos de colisão, furto e perda total." />
+
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('Font/Montserrat/Montserrat-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      background: #080E2E;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8, 14, 46, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: center;
+    }
+    .header img { height: 2.25rem; width: auto; display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 0 0 2.5rem;
+      background: url('images/Background.png') center/cover no-repeat;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(8,14,46,.60) 0%, rgba(8,14,46,.92) 100%);
+    }
+
+    .hero__inner {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* foto — borda a borda no mobile */
+    .hero__foto {
+      width: 100%;
+      max-width: 100%;
+      display: block;
+      filter: drop-shadow(0 10px 28px rgba(21,84,246,.30));
+    }
+
+    /* texto */
+    .hero__body {
+      width: 100%;
+      padding: 1.25rem 1.25rem 0;
+    }
+
+    .hero__headline {
+      font-weight: 700;
+      font-size: clamp(1.55rem, 5.5vw, 2.2rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .hero__headline span { color: #19C96A; }
+
+    .hero__sub {
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: #fff;
+      line-height: 1.45;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero__desc {
+      font-weight: 400;
+      font-size: 0.8125rem;
+      color: #8A9BC4;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    /* formulário */
+    .hero__form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .hero__input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 0.5rem;
+      border: 1.5px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.07);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .hero__input::placeholder { color: #8A9BC4; }
+    .hero__input:focus {
+      border-color: #1554F6;
+      background: rgba(21,84,246,.10);
+    }
+
+    .hero__row {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .hero__row .hero__input:first-child { width: 60%; }
+    .hero__row .hero__input:last-child  { width: 40%; }
+
+    .hero__btn {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      margin-top: 0.25rem;
+      border-radius: 0.5rem;
+      background: #1554F6;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(21,84,246,.45), 0 2px 4px rgba(21,84,246,.20);
+      transition: background .18s ease,
+                  box-shadow .18s ease,
+                  transform .15s cubic-bezier(.34,1.56,.64,1);
+    }
+    .hero__btn:hover  { background: #0E3FD8; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(21,84,246,.50); }
+    .hero__btn:active { background: #0A2EB0; transform: translateY(0); }
+    .hero__btn:focus-visible { outline: 3px solid #19C96A; outline-offset: 3px; }
+
+    /* ── DESKTOP ── */
+    @media (min-width: 600px) {
+      .header { justify-content: flex-start; }
+      .hero { padding-bottom: 3rem; }
+      .hero__foto { max-width: 360px; }
+      .hero__body { padding: 1.5rem 0 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <img src="images/LOGO_SATTRACK.png" alt="Sattrack – Rastreamento e Proteção Completa" />
+  </header>
+
+  <section class="hero" id="cta">
+    <div class="hero__inner">
+
+      <img
+        src="images/Foto_principal.png"
+        alt="Veículo protegido pela Sattrack"
+        class="hero__foto"
+        loading="eager"
+      />
+
+      <div class="hero__body">
+
+        <h1 class="hero__headline">
+          Proteja seu Veículo e Ganhe <span>30 DIAS GRÁTIS</span>
+        </h1>
+
+        <p class="hero__sub">
+          Cobertura de até 100% em casos de Colisões, Furto e Perda Total
+        </p>
+
+        <p class="hero__desc">
+          São mais de 100 mil veículos recuperados com a Sattrack em todo o Paraná. Proteja seu veículo com quem é NUMERO 1 em proteção.
+        </p>
+
+        <form class="hero__form" id="formLead">
+          <input type="text"  class="hero__input" name="nome"            placeholder="Digite seu primeiro nome" required />
+          <input type="email" class="hero__input" name="email"           placeholder="Digite seu melhor e-mail" required />
+          <div class="hero__row">
+            <input type="text" class="hero__input" name="modelo_veiculo" placeholder="Modelo do Veículo?" required style="width:60%;" />
+            <input type="text" class="hero__input" name="ano_veiculo"    placeholder="Ano do Veículo?"    required style="width:40%;" />
+          </div>
+          <button type="submit" class="hero__btn" id="btnSubmit">QUERO ME PROTEGER AGORA</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('formLead').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var btn = document.getElementById('btnSubmit');
+      btn.textContent = 'Enviando...';
+      btn.disabled    = true;
+
+      var dados = {
+        nome:            this.nome.value.trim(),
+        email:           this.email.value.trim(),
+        modelo_veiculo:  this.modelo_veiculo.value.trim(),
+        ano_veiculo:     this.ano_veiculo.value.trim(),
+      };
+
+      try {
+        var res = await fetch('/api/leads', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(dados),
+        });
+
+        if (res.ok) {
+          window.location.href = '/obrigado.html';
+        } else {
+          var d = await res.json();
+          alert(d.mensagem || 'Erro ao enviar. Tente novamente.');
+          btn.textContent = 'QUERO ME PROTEGER AGORA';
+          btn.disabled    = false;
+        }
+      } catch (err) {
+        alert('Erro de conexão. Verifique sua internet e tente novamente.');
+        btn.textContent = 'QUERO ME PROTEGER AGORA';
+        btn.disabled    = false;
+      }
+    });
+  </script>
+</body>
+</html>
